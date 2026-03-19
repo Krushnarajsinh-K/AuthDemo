@@ -1,0 +1,24 @@
+﻿@using static AuthDemo.Domain.DTO
+@model List<UserDTO>
+
+<h2>User List</h2>
+
+<table border="1">
+    <tr>
+        <th>Id</th>
+        <th>Name</th>
+        <th>Email</th>
+    </tr>
+
+    @foreach (var user in Model)
+    {
+        <tr>
+            <td>@user.UserId</td>
+            <td>@user.Username</td>
+            <td>@user.Email</td>
+        </tr>
+    }
+</table>
+<form asp-controller="Auth2" asp-action="Logout" method="post">
+    <button type="submit">Logout</button>
+</form>
