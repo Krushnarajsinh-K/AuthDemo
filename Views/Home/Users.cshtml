@@ -1,24 +1,56 @@
 ﻿@using static AuthDemo.Domain.DTO
 @model List<UserDTO>
 
-<h2>User List</h2>
 
-<table border="1">
-    <tr>
-        <th>Id</th>
-        <th>Name</th>
-        <th>Email</th>
-    </tr>
+<div class="container mt-5">
 
-    @foreach (var user in Model)
-    {
-        <tr>
-            <td>@user.UserId</td>
-            <td>@user.Username</td>
-            <td>@user.Email</td>
-        </tr>
-    }
-</table>
-<form asp-controller="Auth2" asp-action="Logout" method="post">
-    <button type="submit">Logout</button>
-</form>
+    
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>User List</h2>
+    </div>
+
+    <div class="row">
+        <div class="col-6">
+        <form asp-controller="Auth2" asp-action="Logout" method="post">
+            <button type="submit" class="btn btn-danger">Logout</button>
+        </form>
+        </div>
+        <div class="col-6">
+        <a class="btn btn-primary"
+           asp-controller="Auth2"
+           asp-action="DownloadUsersPdf">
+            Download PDF
+        </a>
+        </div>
+    </div>
+
+    
+    <div class="card">
+        <div class="card-body">
+
+            <table class="table table-bordered table-hover">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Id</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var user in Model)
+                    {
+                        <tr>
+                            <td>@user.UserId</td>
+                            <td>@user.Username</td>
+                            <td>@user.Email</td>
+                        </tr>
+                    }
+                </tbody>
+
+            </table>
+
+        </div>
+    </div>
+
+</div>

@@ -52,6 +52,7 @@ namespace AuthDemo.Controllers
         //    return View();
         //}
 
+        [Authorize]
         public IActionResult Dashboard()
         {
             if (User.IsInRole("HR"))

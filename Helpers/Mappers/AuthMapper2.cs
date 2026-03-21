@@ -70,5 +70,46 @@ namespace AuthDemo.Helpers.Mappers
             IMapper mapper = config.CreateMapper();
             return mapper.Map<AssignRolesDTO, AssignRoleViewModel>(entity);
         }
+
+        public static PermissionViewModel ToModel(this PermissionDTO entity)
+        {
+            var config = new MapperConfiguration(cfg =>
+            {
+                cfg.CreateMap<PermissionDTO, PermissionViewModel>()
+                    .ForMember(dest => dest.PermissionId, mo => mo.MapFrom(src => src.PermissionId))
+                    .ForMember(dest => dest.PermissionName, mo => mo.MapFrom(src => src.PermissionName));
+            });
+
+            IMapper mapper = config.CreateMapper();
+            return mapper.Map<PermissionDTO, PermissionViewModel>(entity);
+        }
+
+        public static RolePermissionViewModel ToModel(this RolePermissionDTO entity)
+        {
+            var config = new MapperConfiguration(cfg =>
+            {
+                cfg.CreateMap<RolePermissionDTO, RolePermissionViewModel>()
+                    .ForMember(dest => dest.PermissionId, mo => mo.MapFrom(src => src.PermissionId))
+                    .ForMember(dest => dest.RoleId, mo => mo.MapFrom(src => src.RoleId));
+            });
+
+            IMapper mapper = config.CreateMapper();
+            return mapper.Map<RolePermissionDTO, RolePermissionViewModel>(entity);
+        }
+
+        public static RoleWithPermissionsViewModel ToModel(this RoleWithPermissionsDTO entity)
+        {
+            var config = new MapperConfiguration(cfg =>
+            {
+                cfg.CreateMap<RoleWithPermissionsDTO, RoleWithPermissionsViewModel>()
+                    .ForMember(dest => dest.RoleName, mo => mo.MapFrom(src => src.RoleName))
+                    .ForMember(dest => dest.RoleId, mo => mo.MapFrom(src => src.RoleId))
+                    .ForMember(dest => dest.SelectedPermissionIds, mo => mo.Ignore())
+                    .ForMember(dest => dest.Permissions, mo => mo.MapFrom(src => src.Permissions));
+            });
+
+            IMapper mapper = config.CreateMapper();
+            return mapper.Map<RoleWithPermissionsDTO, RoleWithPermissionsViewModel>(entity);    
+        }
     }
 }
